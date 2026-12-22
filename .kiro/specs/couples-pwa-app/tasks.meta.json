@@ -1,0 +1,499 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Configure Firebase project and environment files": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491245820
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491257611
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491679310
+      }
+    ],
+    "1.2 Install and configure AngularFire": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491245908
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491685869
+      },
+      {
+        "executionId": "74607c8b-3601-4a36-abc7-00cf5f575a5f",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791493360858
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087128975
+      }
+    ],
+    "1.3 Set up TypeScript models and interfaces": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491245981
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491258546
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491680233
+      }
+    ],
+    "2.2 Implement DateUtilsService for date calculations": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246043
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491686651
+      },
+      {
+        "executionId": "74607c8b-3601-4a36-abc7-00cf5f575a5f",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791493361698
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087129552
+      }
+    ],
+    "2.3 Implement GlobalErrorHandler for consistent error handling": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246111
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491687451
+      },
+      {
+        "executionId": "74607c8b-3601-4a36-abc7-00cf5f575a5f",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791493362661
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087130669
+      }
+    ],
+    "2.4 Implement NetworkService for offline detection": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246175
+      },
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491688270
+      },
+      {
+        "executionId": "74607c8b-3601-4a36-abc7-00cf5f575a5f",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791493363443
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087131592
+      }
+    ],
+    "3.1 Implement ShoppingService for shopping list management": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246235
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087205100
+      }
+    ],
+    "3.2 Implement DateIdeasService for leisure activities": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246297
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087205901
+      }
+    ],
+    "3.3 Implement TripService for travel memory management": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246361
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087206749
+      }
+    ],
+    "3.4 Implement PhotoService for image upload and management": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246416
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087207757
+      }
+    ],
+    "3.5 Implement ExpenseService for expense tracking and balance": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246481
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087208714
+      }
+    ],
+    "4.1 Create CoupleHeader component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246545
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087579390
+      }
+    ],
+    "4.2 Create ShoppingCard component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246606
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087580144
+      }
+    ],
+    "4.3 Create DateIdeaCard component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246660
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087581053
+      }
+    ],
+    "4.4 Create TripCard component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246750
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087581613
+      }
+    ],
+    "4.5 Create ExpenseCard component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246828
+      },
+      {
+        "executionId": "28677e09-6535-4291-927e-5d26da938e1e",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792087582597
+      }
+    ],
+    "4.6 Create BalanceCard component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246888
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100694390
+      }
+    ],
+    "4.7 Create BottomNavigation component": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491246946
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100695134
+      }
+    ],
+    "4.8 Create StoryViewer component with Swiper integration": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247009
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100819600
+      }
+    ],
+    "4.9 Create TripMap component with MapLibre integration": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247064
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100820596
+      }
+    ],
+    "5.1 Implement HomePage with shopping list and key dates": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247116
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100746929
+      }
+    ],
+    "5.2 Implement OcioPage with categories, filters, and roulette": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247190
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100745871
+      }
+    ],
+    "5.3 Implement RecuerdosPage with map and trip cards": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247254
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100747811
+      }
+    ],
+    "5.4 Implement GastosPage with balance and expense form": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247315
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100748804
+      }
+    ],
+    "6.1 Configure application routes with lazy loading": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247376
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100765116
+      }
+    ],
+    "6.2 Integrate BottomNavigation into main app layout": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247441
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100769412
+      }
+    ],
+    "7.1 Implement Firestore Security Rules for personal use": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247505
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100776310
+      }
+    ],
+    "7.2 Implement Firebase Storage Security Rules for personal use": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247560
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100781628
+      }
+    ],
+    "8.1 Configure Angular Service Worker": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247615
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100817395
+      }
+    ],
+    "8.2 Create Web App Manifest for PWA": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247681
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100818330
+      }
+    ],
+    "9.1 Configure Tailwind CSS with custom theme": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247731
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100807835
+      }
+    ],
+    "9.2 Configure Ionic theme variables": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247792
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100808512
+      }
+    ],
+    "9.3 Implement reduced motion accessibility support": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247855
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100809528
+      }
+    ],
+    "12.1 Optimize production build": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491247919
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100832195
+      }
+    ],
+    "12.2 Configure Firebase Hosting": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491248028
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100833041
+      }
+    ],
+    "12.3 Deploy to Firebase Hosting": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491248091
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100833821
+      }
+    ],
+    "12.4 Final verification checkpoint": [
+      {
+        "executionId": "3a3ca5a6-c018-4b4b-b468-0ea72eecc93b",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1791491248157
+      },
+      {
+        "executionId": "e12087cb-dd73-4569-b1d3-2617c9928809",
+        "chatSessionId": "sess_c21985bd-db80-4a22-af8f-1b296178cad3",
+        "timestamp": 1792100834755
+      }
+    ]
+  }
+}

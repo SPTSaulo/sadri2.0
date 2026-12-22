@@ -1,0 +1,15 @@
+﻿  // Computed filtered ideas
+  readonly filteredIdeas = computed(() => {
+    let ideas: DateIdea[] = this.allIdeas();
+    
+    // Filter by category
+    ideas = ideas.filter((idea: DateIdea) => idea.category === this.selectedCategory());
+    
+    // Filter by context if selected
+    const context = this.selectedContext();
+    if (context) {
+      ideas = ideas.filter((idea: DateIdea) => idea.context === context);
+    }
+    
+    return ideas;
+  });

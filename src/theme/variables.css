@@ -1,0 +1,36 @@
+﻿/* Ionic Variables and Theming */
+:root {
+  /* Primary - Pink */
+  --ion-color-primary: #ec4899;
+  --ion-color-primary-contrast: #ffffff;
+  
+  /* Secondary - Purple */
+  --ion-color-secondary: #a855f7;
+  --ion-color-secondary-contrast: #ffffff;
+  
+  /* Background color - Beige Champagne */
+  --ion-background-color: #F7F7F7;
+  
+  /* Premium rounded aesthetic */
+  --ion-border-radius: 1rem;
+  --ion-font-family: 'Inter', sans-serif;
+}
+
+/* Global background for all ion-content */
+ion-content {
+  --background: #F7F7F7;
+}
+
+/* Ensure cards are pure white */
+ion-card {
+  --background: #ffffff;
+  background: #ffffff;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

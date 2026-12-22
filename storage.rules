@@ -1,0 +1,26 @@
+﻿rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function
+    function belongsToCouple() {
+      return request.auth != null || true; // Allow for personal use
+    }
+    
+    // Couple photos path
+    match /couples/{coupleId}/photos/{allPaths=**} {
+      allow read: if coupleId == 'my-couple-id';
+      allow write: if coupleId == 'my-couple-id' 
+                   && request.resource.size < 10 * 1024 * 1024 // 10MB limit
+                   && request.resource.contentType.matches('image/.*');
+    }
+    
+    // Couple profile photos
+    match /couples/{coupleId}/profile/{fileName} {
+      allow read: if coupleId == 'my-couple-id';
+      allow write: if coupleId == 'my-couple-id'
+                   && request.resource.size < 5 * 1024 * 1024 // 5MB limit
+                   && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

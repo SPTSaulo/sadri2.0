@@ -7,7 +7,8 @@ import {
   IonCardContent,
   IonFab,
   IonFabButton,
-  IonIcon
+  IonIcon,
+  ActionSheetController
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, ellipsisVertical, close, image, trashOutline, imageOutline } from 'ionicons/icons';
@@ -86,33 +87,29 @@ import { StoryViewerComponent } from './components/story-viewer.component';
                 }
               </div>
               
+              <!-- Botón de menú (3 puntos) -->
+              <button
+                (click)="showTripMenu(trip.id!, trip.name); $event.stopPropagation()"
+                class="absolute top-2 left-2 w-8 h-8 rounded-full backdrop-blur-sm flex items-center justify-center"
+                [ngStyle]="{
+                  'background': 'rgba(0, 0, 0, 0.5)',
+                  'border': 'none',
+                  'color': 'white',
+                  'z-index': '10'
+                }">
+                <ion-icon name="ellipsis-vertical" style="font-size: 20px;"></ion-icon>
+              </button>
+              
               <!-- Información del viaje -->
-              <ion-card-content class="p-4">
+              <ion-card-content class="p-4" (click)="openTrip(trip.id!)">
                 <div class="font-bold text-base mb-1">{{trip.name}}</div>
-                <div class="text-xs text-gray-500 mb-3">
+                <div class="text-xs text-gray-500">
                   @if (!trip.photoUrls || trip.photoUrls.length === 0) {
                     Sin fotos todavía
                   } @else {
                     {{trip.photoUrls.length}} foto{{trip.photoUrls.length !== 1 ? 's' : ''}}
                   }
                 </div>
-                
-                <!-- Botón de eliminar -->
-                <button
-                  (click)="confirmDeleteTrip($event, trip.id!, trip.name)"
-                  class="w-full text-sm font-semibold py-2.5 px-3.5 rounded-xl transition-all"
-                  [ngStyle]="{
-                    'background': '#FEF2F2',
-                    'color': '#DC2626',
-                    'border': 'none',
-                    'display': 'flex',
-                    'align-items': 'center',
-                    'justify-content': 'center',
-                    'gap': '6px'
-                  }">
-                  <ion-icon name="trash-outline" style="font-size: 18px;"></ion-icon>
-                  <span>Eliminar viaje</span>
-                </button>
               </ion-card-content>
             </ion-card>
           } @empty {
@@ -438,6 +435,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
 
   readonly tripService = inject(TripService);
   readonly mapPinService = inject(MapPinService);
+  private readonly actionSheetController = inject(ActionSheetController);
 
   private map!: L.Map;
   private markers: Map<string, L.Marker> = new Map();
@@ -694,10 +692,6 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     
     if (!trip) return;
     
-    if (!trip.photoUrls || trip.photoUrls.length === 0) {
-      alert(trip.name + ': Aún no hay fotos. Añade la primera desde el visor.');
-    }
-    
     // Crear el componente de visor de historias dinámicamente
     this.storyViewerContainer.clear();
     const componentRef = this.storyViewerContainer.createComponent(StoryViewerComponent);
@@ -771,8 +765,30 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     this.closeTripModal();
   }
 
-  confirmDeleteTrip(event: Event, tripId: string, tripName: string) {
-    event.stopPropagation();
+  async showTripMenu(tripId: string, tripName: string) {
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Opciones de viaje',
+      buttons: [
+        {
+          text: 'Eliminar',
+          icon: 'trash-outline',
+          role: 'destructive',
+          handler: () => {
+            this.confirmDeleteTrip(tripId, tripName);
+          }
+        },
+        {
+          text: 'Cancelar',
+          icon: 'close',
+          role: 'cancel'
+        }
+      ]
+    });
+
+    await actionSheet.present();
+  }
+
+  confirmDeleteTrip(tripId: string, tripName: string) {
     
     this.tripToDelete = { id: tripId, name: tripName };
     this.showDeleteModal.set(true);

@@ -97,33 +97,33 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
                 <div class="flex gap-2">
                   <button
                     (click)="addPhotos($event, trip.id!)"
-                    class="flex-1 text-xs font-semibold py-2 px-3 rounded-lg transition-all"
+                    class="flex-1 text-sm font-semibold py-2.5 px-4 rounded-xl transition-all"
                     [ngStyle]="{
-                      'background': 'linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%)',
+                      'background': 'linear-gradient(135deg, #FFB5B5 0%, #FFA0A0 100%)',
                       'color': 'white',
                       'border': 'none',
-                      'box-shadow': '0 2px 8px rgba(255,107,107,0.3)',
+                      'box-shadow': '0 2px 8px rgba(255,181,181,0.4)',
                       'display': 'flex',
                       'align-items': 'center',
                       'justify-content': 'center',
-                      'gap': '4px'
+                      'gap': '6px'
                     }">
-                    <ion-icon name="add" style="font-size: 16px;"></ion-icon>
-                    Fotos
+                    <ion-icon name="add" style="font-size: 18px;"></ion-icon>
+                    <span>Fotos</span>
                   </button>
                   
                   <button
                     (click)="confirmDeleteTrip($event, trip.id!, trip.name)"
-                    class="text-xs font-semibold py-2 px-3 rounded-lg transition-all"
+                    class="text-sm font-semibold py-2.5 px-3.5 rounded-xl transition-all"
                     [ngStyle]="{
-                      'background': 'white',
-                      'color': '#EF4444',
-                      'border': '2px solid #FEE2E2',
+                      'background': '#FEF2F2',
+                      'color': '#DC2626',
+                      'border': 'none',
                       'display': 'flex',
                       'align-items': 'center',
                       'justify-content': 'center'
                     }">
-                    <ion-icon name="trash-outline" style="font-size: 16px;"></ion-icon>
+                    <ion-icon name="trash-outline" style="font-size: 20px;"></ion-icon>
                   </button>
                 </div>
               </ion-card-content>
@@ -259,6 +259,69 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
           </div>
         </div>
       }
+      
+      <!-- Modal para confirmar eliminación de viaje -->
+      @if (showDeleteModal()) {
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.2s ease-in-out;" (click)="closeDeleteModal()">
+          <div style="background: white; border-radius: 24px; padding: 28px; max-width: 380px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out;" (click)="$event.stopPropagation()">
+            <!-- Icono de advertencia -->
+            <div style="width: 64px; height: 64px; margin: 0 auto 20px; background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="trash-outline" style="font-size: 32px; color: #DC2626;"></ion-icon>
+            </div>
+            
+            <h2 style="font-size: 20px; font-weight: 700; color: #1F2937; margin-bottom: 8px; text-align: center;">¿Eliminar viaje?</h2>
+            <p style="font-size: 15px; color: #6B7280; margin-bottom: 8px; text-align: center; line-height: 1.5;">
+              Estás a punto de eliminar <strong style="color: #1F2937;">"{{tripToDelete?.name}}"</strong>
+            </p>
+            <p style="font-size: 13px; color: #9CA3AF; margin-bottom: 24px; text-align: center; line-height: 1.4;">
+              Esto eliminará todas las fotos y ubicaciones asociadas. Esta acción no se puede deshacer.
+            </p>
+            
+            <div style="display: flex; gap: 12px;">
+              <button 
+                (click)="closeDeleteModal()"
+                style="flex: 1; padding: 13px; border: 2px solid #E5E7EB; background: white; color: #6B7280; border-radius: 14px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s;">
+                Cancelar
+              </button>
+              <button 
+                (click)="confirmDelete()"
+                style="flex: 1; padding: 13px; border: none; background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%); color: white; border-radius: 14px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);">
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+      
+      <!-- Modal para confirmar eliminación de pin -->
+      @if (showDeletePinModal()) {
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.2s ease-in-out;" (click)="closeDeletePinModal()">
+          <div style="background: white; border-radius: 24px; padding: 28px; max-width: 360px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out;" (click)="$event.stopPropagation()">
+            <!-- Icono de advertencia -->
+            <div style="width: 64px; height: 64px; margin: 0 auto 20px; background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: 32px;">📍</span>
+            </div>
+            
+            <h2 style="font-size: 20px; font-weight: 700; color: #1F2937; margin-bottom: 8px; text-align: center;">¿Eliminar ubicación?</h2>
+            <p style="font-size: 15px; color: #6B7280; margin-bottom: 20px; text-align: center; line-height: 1.5;">
+              Se eliminará <strong style="color: #1F2937;">"{{pinToDelete?.name}}"</strong> del mapa
+            </p>
+            
+            <div style="display: flex; gap: 12px;">
+              <button 
+                (click)="closeDeletePinModal()"
+                style="flex: 1; padding: 13px; border: 2px solid #E5E7EB; background: white; color: #6B7280; border-radius: 14px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s;">
+                Cancelar
+              </button>
+              <button 
+                (click)="confirmDeletePin()"
+                style="flex: 1; padding: 13px; border: none; background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%); color: white; border-radius: 14px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);">
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      }
     </ion-content>
   `,
   styles: [`
@@ -375,6 +438,14 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   showTripModal = signal(false);
   newTripName = '';
   newTripEmoji = '✈️';
+  
+  // Modal para confirmar eliminación
+  showDeleteModal = signal(false);
+  tripToDelete: { id: string; name: string } | null = null;
+  
+  // Modal para confirmar eliminación de pin
+  showDeletePinModal = signal(false);
+  pinToDelete: { id: string; name: string } | null = null;
   
   get hasTrips(): boolean {
     return (this.tripService.trips() as any[]).length > 0;
@@ -578,9 +649,20 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   }
 
   async deletePinConfirm(pinId: string, pinName: string) {
-    if (confirm(`¿Eliminar "${pinName}" del mapa?`)) {
-      await this.deletePin(pinId);
-    }
+    this.pinToDelete = { id: pinId, name: pinName };
+    this.showDeletePinModal.set(true);
+  }
+  
+  closeDeletePinModal() {
+    this.showDeletePinModal.set(false);
+    this.pinToDelete = null;
+  }
+  
+  async confirmDeletePin() {
+    if (!this.pinToDelete) return;
+    
+    await this.deletePin(this.pinToDelete.id);
+    this.closeDeletePinModal();
   }
 
   async deletePin(pinId: string) {
@@ -655,9 +737,20 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   confirmDeleteTrip(event: Event, tripId: string, tripName: string) {
     event.stopPropagation();
     
-    if (confirm(`¿Eliminar el viaje "${tripName}"?\n\nEsto también eliminará todas las fotos y ubicaciones asociadas.`)) {
-      this.deleteTrip(tripId);
-    }
+    this.tripToDelete = { id: tripId, name: tripName };
+    this.showDeleteModal.set(true);
+  }
+  
+  closeDeleteModal() {
+    this.showDeleteModal.set(false);
+    this.tripToDelete = null;
+  }
+  
+  async confirmDelete() {
+    if (!this.tripToDelete) return;
+    
+    await this.deleteTrip(this.tripToDelete.id);
+    this.closeDeleteModal();
   }
   
   async deleteTrip(tripId: string) {

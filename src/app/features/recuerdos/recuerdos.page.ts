@@ -10,7 +10,7 @@ import {
   IonIcon
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, ellipsisVertical, close, image, trashOutline } from 'ionicons/icons';
+import { add, ellipsisVertical, close, image, trashOutline, searchOutline } from 'ionicons/icons';
 import * as L from 'leaflet';
 import { TripService, Trip } from '../../core/services/trip.service';
 import { MapPinService, MapPin } from '../../core/services/map-pin.service';
@@ -231,24 +231,48 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
             <!-- Selector de bandera con scroll horizontal -->
             <div style="margin-bottom: 24px;">
               <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 10px;">Elige un país</label>
-              <div style="overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 4px 0 12px 0; margin: 0 -4px;">
-                <div style="display: flex; gap: 10px; width: max-content; padding: 0 4px;">
-                  @for (flag of availableFlags; track flag.code) {
-                    <button
-                      type="button"
-                      (click)="selectEmoji(flag.code)"
-                      [ngStyle]="newTripEmoji === flag.code
-                        ? {'min-width': '60px', 'width': '60px', 'height': '60px', 'border': '3px solid #FF6B6B', 'background': 'linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%)', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'transform': 'scale(1.05)', 'flex-shrink': '0', 'padding': '0', 'overflow': 'hidden', 'box-shadow': '0 4px 12px rgba(255,107,107,0.3)'}
-                        : {'min-width': '60px', 'width': '60px', 'height': '60px', 'border': '2px solid #E5E7EB', 'background': 'white', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'flex-shrink': '0', 'padding': '0', 'overflow': 'hidden', 'box-shadow': '0 2px 8px rgba(0,0,0,0.08)'}">
-                      <img 
-                        [src]="'https://flagcdn.com/w80/' + flag.code.toLowerCase() + '.png'"
-                        [alt]="flag.name"
-                        [title]="flag.name"
-                        style="width: 48px; height: 36px; object-fit: cover; border-radius: 6px;" />
-                    </button>
-                  }
-                </div>
+              
+              <!-- Input de búsqueda -->
+              <div style="position: relative; margin-bottom: 12px;">
+                <input 
+                  type="text" 
+                  [(ngModel)]="countrySearchQuery"
+                  placeholder="Buscar país..."
+                  style="width: 100%; padding: 10px 16px 10px 40px; border: 2px solid #E5E7EB; border-radius: 12px; font-size: 14px; outline: none; transition: all 0.2s;"
+                  (focus)="$any($event.target).style.borderColor='#FF6B6B'"
+                  (blur)="$any($event.target).style.borderColor='#E5E7EB'" />
+                <ion-icon 
+                  name="search-outline" 
+                  style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #9CA3AF; pointer-events: none;">
+                </ion-icon>
               </div>
+              
+              <!-- Lista de banderas filtradas -->
+              @if (filteredFlags.length > 0) {
+                <div style="overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 4px 0 12px 0; margin: 0 -4px;">
+                  <div style="display: flex; gap: 10px; width: max-content; padding: 0 4px;">
+                    @for (flag of filteredFlags; track flag.code) {
+                      <button
+                        type="button"
+                        (click)="selectEmoji(flag.code)"
+                        [ngStyle]="newTripEmoji === flag.code
+                          ? {'min-width': '60px', 'width': '60px', 'height': '60px', 'border': '3px solid #FF6B6B', 'background': 'linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%)', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'transform': 'scale(1.05)', 'flex-shrink': '0', 'padding': '0', 'overflow': 'hidden', 'box-shadow': '0 4px 12px rgba(255,107,107,0.3)', 'flex-direction': 'column'}
+                          : {'min-width': '60px', 'width': '60px', 'height': '60px', 'border': '2px solid #E5E7EB', 'background': 'white', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'flex-shrink': '0', 'padding': '0', 'overflow': 'hidden', 'box-shadow': '0 2px 8px rgba(0,0,0,0.08)', 'flex-direction': 'column'}">
+                        <img 
+                          [src]="'https://flagcdn.com/w80/' + flag.code.toLowerCase() + '.png'"
+                          [alt]="flag.name"
+                          [title]="flag.name"
+                          style="width: 48px; height: 36px; object-fit: cover; border-radius: 6px;" />
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else {
+                <div style="text-align: center; padding: 24px; color: #9CA3AF;">
+                  <div style="font-size: 32px; margin-bottom: 8px;">🔍</div>
+                  <div style="font-size: 14px;">No se encontraron países</div>
+                </div>
+              }
             </div>
             
             <div style="display: flex; gap: 12px;">
@@ -454,6 +478,17 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   showTripModal = signal(false);
   newTripName = '';
   newTripEmoji = 'ES';
+  countrySearchQuery = '';
+  
+  get filteredFlags() {
+    const query = this.countrySearchQuery.toLowerCase().trim();
+    if (!query) return this.availableFlags;
+    
+    return this.availableFlags.filter(flag => 
+      flag.name.toLowerCase().includes(query) ||
+      flag.code.toLowerCase().includes(query)
+    );
+  }
   
   // Modal para confirmar eliminación
   showDeleteModal = signal(false);
@@ -525,7 +560,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   ];
 
   constructor() {
-    addIcons({ add, ellipsisVertical, close, image, trashOutline });
+    addIcons({ add, ellipsisVertical, close, image, trashOutline, searchOutline });
     
     // Effect para observar cambios en pins y actualizar el mapa
     effect(() => {
@@ -769,6 +804,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     this.showTripModal.set(true);
     this.newTripName = '';
     this.newTripEmoji = 'ES';
+    this.countrySearchQuery = '';
     
     // Focus el input después de que el modal se renderice
     setTimeout(() => {
@@ -782,6 +818,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     this.showTripModal.set(false);
     this.newTripName = '';
     this.newTripEmoji = 'ES';
+    this.countrySearchQuery = '';
   }
   
   selectEmoji(flagCode: string) {

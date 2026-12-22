@@ -16,7 +16,7 @@ import { environment } from '@environments/environment';
 
 export interface MapPin {
   id?: string;
-  name: string;
+  tripId: string;
   lat: number;
   lng: number;
   coupleId: string;

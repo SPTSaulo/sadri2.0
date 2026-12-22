@@ -11,7 +11,7 @@ import {
   ActionSheetController
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, ellipsisVertical, close, image, trashOutline, imageOutline } from 'ionicons/icons';
+import { add, ellipsisVertical, ellipsisHorizontal, close, image, trashOutline, imageOutline } from 'ionicons/icons';
 import * as L from 'leaflet';
 import { TripService, Trip } from '../../core/services/trip.service';
 import { MapPinService, MapPin } from '../../core/services/map-pin.service';
@@ -87,22 +87,24 @@ import { StoryViewerComponent } from './components/story-viewer.component';
                 }
               </div>
               
-              <!-- Botón de menú (3 puntos) -->
-              <button
-                (click)="showTripMenu(trip.id!, trip.name); $event.stopPropagation()"
-                class="absolute top-2 left-2 w-8 h-8 rounded-full backdrop-blur-sm flex items-center justify-center"
-                [ngStyle]="{
-                  'background': 'rgba(0, 0, 0, 0.5)',
-                  'border': 'none',
-                  'color': 'white',
-                  'z-index': '10'
-                }">
-                <ion-icon name="ellipsis-vertical" style="font-size: 20px;"></ion-icon>
-              </button>
-              
               <!-- Información del viaje -->
-              <ion-card-content class="p-4" (click)="openTrip(trip.id!)">
-                <div class="font-bold text-base mb-1">{{trip.name}}</div>
+              <ion-card-content class="p-4">
+                <div class="flex items-center justify-between mb-1">
+                  <div class="font-bold text-base flex-1">{{trip.name}}</div>
+                  <!-- Botón de menú más pequeño y discreto -->
+                  <button
+                    (click)="showTripMenu(trip.id!, trip.name); $event.stopPropagation()"
+                    class="w-8 h-8 rounded-full flex items-center justify-center transition-all"
+                    [ngStyle]="{
+                      'background': 'transparent',
+                      'border': 'none',
+                      'color': '#9CA3AF',
+                      'padding': '0',
+                      'margin-left': '8px'
+                    }">
+                    <ion-icon name="ellipsis-horizontal" style="font-size: 20px;"></ion-icon>
+                  </button>
+                </div>
                 <div class="text-xs text-gray-500">
                   @if (!trip.photoUrls || trip.photoUrls.length === 0) {
                     Sin fotos todavía
@@ -201,7 +203,7 @@ import { StoryViewerComponent } from './components/story-viewer.component';
             <div style="margin-bottom: 20px;">
               <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px;">Foto de portada *</label>
               @if (newTripCoverPreview) {
-                <div style="position: relative; width: 100%; height: 200px; border-radius: 16px; overflow: hidden; margin-bottom: 12px;">
+                <div style="position: relative; width: 100%; height: 160px; border-radius: 16px; overflow: hidden; margin-bottom: 12px;">
                   <img [src]="newTripCoverPreview" style="width: 100%; height: 100%; object-fit: cover;" />
                   <button
                     type="button"
@@ -214,8 +216,8 @@ import { StoryViewerComponent } from './components/story-viewer.component';
               <button
                 type="button"
                 (click)="selectCoverImage()"
-                style="width: 100%; padding: 48px 16px; border: 2px dashed #E5E7EB; background: #F9FAFB; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s;">
-                <ion-icon name="image-outline" style="font-size: 48px; color: #9CA3AF;"></ion-icon>
+                style="width: 100%; padding: 40px 16px; border: 2px dashed #E5E7EB; background: #F9FAFB; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s;">
+                <ion-icon name="image-outline" style="font-size: 40px; color: #9CA3AF;"></ion-icon>
                 <span style="font-size: 14px; color: #6B7280; font-weight: 500;">
                   {{ newTripCoverPreview ? 'Cambiar foto' : 'Seleccionar foto' }}
                 </span>
@@ -465,7 +467,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   }
 
   constructor() {
-    addIcons({ add, ellipsisVertical, close, image, trashOutline, imageOutline });
+    addIcons({ add, ellipsisVertical, ellipsisHorizontal, close, image, trashOutline, imageOutline });
     
     // Effect para observar cambios en pins y actualizar el mapa
     effect(() => {

@@ -94,7 +94,7 @@ import { interval, Subscription } from 'rxjs';
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(10px);
       border: none;
       color: white;
@@ -107,6 +107,7 @@ import { interval, Subscription } from 'rxjs';
 
     .close-button:active {
       transform: scale(0.95);
+      background: rgba(0, 0, 0, 0.8);
     }
 
     .close-button ion-icon {
@@ -115,13 +116,13 @@ import { interval, Subscription } from 'rxjs';
 
     .add-photos-button {
       position: absolute;
-      top: 16px;
-      left: 16px;
+      bottom: 24px;
+      right: 24px;
       z-index: 10001;
-      width: 44px;
-      height: 44px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: rgba(255, 107, 107, 0.9);
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
       backdrop-filter: blur(10px);
       border: none;
       color: white;
@@ -130,7 +131,7 @@ import { interval, Subscription } from 'rxjs';
       justify-content: center;
       cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(255,107,107,0.4);
+      box-shadow: 0 8px 24px rgba(255,107,107,0.5);
     }
 
     .add-photos-button:active {
@@ -138,14 +139,14 @@ import { interval, Subscription } from 'rxjs';
     }
 
     .add-photos-button ion-icon {
-      font-size: 28px;
+      font-size: 32px;
     }
 
     .progress-indicators {
       position: absolute;
-      top: 16px;
-      left: 70px;
-      right: 70px;
+      top: 20px;
+      left: 16px;
+      right: 16px;
       display: flex;
       gap: 4px;
       z-index: 10000;
@@ -179,18 +180,7 @@ import { interval, Subscription } from 'rxjs';
     }
 
     .photo-counter {
-      position: absolute;
-      top: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10000;
-      color: white;
-      font-size: 13px;
-      font-weight: 600;
-      background-color: rgba(0, 0, 0, 0.5);
-      padding: 6px 12px;
-      border-radius: 12px;
-      backdrop-filter: blur(10px);
+      display: none; /* Ocultamos el contador, las barras ya muestran el progreso */
     }
 
     .photo-container {
@@ -243,14 +233,15 @@ import { interval, Subscription } from 'rxjs';
 
     .trip-info {
       position: absolute;
-      bottom: 24px;
+      bottom: 100px;
       left: 20px;
       right: 20px;
       z-index: 10000;
       color: white;
-      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
-      padding: 24px 16px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+      padding: 32px 16px 16px;
       border-radius: 16px;
+      pointer-events: none;
     }
 
     .trip-info h2 {

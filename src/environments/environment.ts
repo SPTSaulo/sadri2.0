@@ -1,14 +1,13 @@
 ﻿export const environment = {
   production: true,
   firebase: {
-    apiKey: "AIzaSyBsh6_3nF0WogzCUq2oiNr_VV_7wfub5o4",
-    authDomain: "sadri-mvp.firebaseapp.com",
-    databaseURL: "https://sadri-mvp-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "sadri-mvp",
-    storageBucket: "sadri-mvp.firebasestorage.app",
-    messagingSenderId: "510800181216",
-    appId: "1:510800181216:web:ad4a4a76068c6e824c5d85"
+    apiKey: "AIzaSyBPxsVFhSXLUgIL6I7KsjMRFmMhQpnJWP0",
+    authDomain: "sadri-6e09e.firebaseapp.com",
+    projectId: "sadri-6e09e",
+    storageBucket: "sadri-6e09e.firebasestorage.app",
+    messagingSenderId: "742663916509",
+    appId: "1:742663916509:web:e7e3a09c1c43d64cf3cf0b"
   },
   // Hardcoded couple ID for this personal-use PWA
-  coupleId: 'saulo-adri-couple'
+  coupleId: 'couple_001'
 };

@@ -19,10 +19,9 @@ import { environment } from '@environments/environment';
 export interface Trip {
   id?: string;
   name: string;
-  emoji: string;
   photoUrls: string[];
-  gradient: string;
   coupleId: string;
+  description?: string;
   createdAt?: any;
   updatedAt?: any;
 }

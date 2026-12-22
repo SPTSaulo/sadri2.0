@@ -209,7 +209,7 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
       <!-- Modal para crear viaje -->
       @if (showTripModal()) {
         <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.2s ease-in-out;" (click)="closeTripModal()">
-          <div style="background: white; border-radius: 24px; padding: 24px; max-width: 400px; width: 100%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out;" (click)="$event.stopPropagation()">
+          <div style="background: white; border-radius: 24px; padding: 24px; max-width: 400px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out;" (click)="$event.stopPropagation()">
             <h2 style="font-size: 20px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">Nuevo viaje</h2>
             <p style="font-size: 14px; color: #6B7280; margin-bottom: 20px;">¿Dónde habéis estado?</p>
             
@@ -225,19 +225,21 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
                 (keyup.enter)="confirmAddTrip()" />
             </div>
             
-            <!-- Selector de emoji -->
+            <!-- Selector de bandera con scroll horizontal -->
             <div style="margin-bottom: 20px;">
-              <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px;">Elige un icono</label>
-              <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px;">
-                @for (emoji of availableEmojis; track emoji) {
-                  <button
-                    (click)="selectEmoji(emoji)"
-                    [ngStyle]="newTripEmoji === emoji
-                      ? {'width': '44px', 'height': '44px', 'font-size': '24px', 'border': '3px solid #FF6B6B', 'background': 'linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%)', 'border-radius': '12px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'transform': 'scale(1.1)'}
-                      : {'width': '44px', 'height': '44px', 'font-size': '24px', 'border': '2px solid #E5E7EB', 'background': 'white', 'border-radius': '12px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s'}">
-                    {{emoji}}
-                  </button>
-                }
+              <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px;">Elige un país</label>
+              <div style="overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 8px;">
+                <div style="display: flex; gap: 8px; width: max-content;">
+                  @for (emoji of availableEmojis; track emoji) {
+                    <button
+                      (click)="selectEmoji(emoji)"
+                      [ngStyle]="newTripEmoji === emoji
+                        ? {'min-width': '56px', 'width': '56px', 'height': '56px', 'font-size': '32px', 'border': '3px solid #FF6B6B', 'background': 'linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%)', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'transform': 'scale(1.05)', 'flex-shrink': '0'}
+                        : {'min-width': '56px', 'width': '56px', 'height': '56px', 'font-size': '32px', 'border': '2px solid #E5E7EB', 'background': 'white', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'flex-shrink': '0'}">
+                      {{emoji}}
+                    </button>
+                  }
+                </div>
               </div>
             </div>
             
@@ -437,7 +439,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   // Modal para crear viaje
   showTripModal = signal(false);
   newTripName = '';
-  newTripEmoji = '✈️';
+  newTripEmoji = '🇪🇸';
   
   // Modal para confirmar eliminación
   showDeleteModal = signal(false);
@@ -451,7 +453,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     return (this.tripService.trips() as any[]).length > 0;
   }
   
-  readonly availableEmojis = ['✈️', '🏖️', '🏔️', '🏝️', '🌍', '🚗', '🎒', '🗺️', '🏛️', '🎭', '🎪', '🎨', '🏰', '⛪', '🕌', '🗼'];
+  readonly availableEmojis = ['🇪🇸', '🇫🇷', '🇮🇹', '🇩🇪', '🇬🇧', '🇵🇹', '🇬🇷', '🇳🇱', '🇨🇭', '🇦🇹', '🇧🇪', '🇸🇪', '🇳🇴', '🇩🇰', '🇫🇮', '🇮🇪', '🇵🇱', '🇨🇿', '🇭🇷', '🇭🇺', '🇷🇴', '🇧🇬', '🇷🇸', '🇸🇮', '🇸🇰', '🇪🇪', '🇱🇻', '🇱🇹', '🇮🇸', '🇲🇹', '🇨🇾', '🇱🇺', '🇲🇨', '🇦🇩', '🇸🇲', '🇻🇦', '🇯🇵', '🇰🇷', '🇨🇳', '🇹🇭', '🇻🇳', '🇮🇩', '🇵🇭', '🇲🇾', '🇸🇬', '🇮🇳', '🇦🇪', '🇸🇦', '🇮🇱', '🇹🇷', '🇪🇬', '🇲🇦', '🇹🇳', '🇿🇦', '🇰🇪', '🇺🇸', '🇨🇦', '🇲🇽', '🇧🇷', '🇦🇷', '🇨🇱', '🇨🇴', '🇵🇪', '🇦🇺', '🇳🇿'];
   readonly availableGradients = [
     'from-pink-200 to-purple-200',
     'from-green-200 to-teal-200',
@@ -702,7 +704,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   openTripModal() {
     this.showTripModal.set(true);
     this.newTripName = '';
-    this.newTripEmoji = '✈️';
+    this.newTripEmoji = '🇪🇸';
     
     // Focus el input después de que el modal se renderice
     setTimeout(() => {
@@ -715,7 +717,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   closeTripModal() {
     this.showTripModal.set(false);
     this.newTripName = '';
-    this.newTripEmoji = '✈️';
+    this.newTripEmoji = '🇪🇸';
   }
   
   selectEmoji(emoji: string) {

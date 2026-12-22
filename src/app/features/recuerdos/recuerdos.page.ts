@@ -76,8 +76,11 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
                     <ion-icon name="image" class="text-sm"></ion-icon>
                   </div>
                 } @else {
-                  <div [class]="'h-40 bg-gradient-to-br ' + trip.gradient + ' flex items-center justify-center'">
-                    <span class="text-5xl">{{trip.emoji}}</span>
+                  <div [class]="'h-40 bg-gradient-to-br ' + trip.gradient + ' flex items-center justify-content'">
+                    <img 
+                      [src]="'https://flagcdn.com/w160/' + trip.emoji.toLowerCase() + '.png'"
+                      [alt]="trip.name"
+                      style="width: 120px; height: 90px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
                   </div>
                 }
               </div>
@@ -226,36 +229,47 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
             </div>
             
             <!-- Selector de bandera con scroll horizontal -->
-            <div style="margin-bottom: 20px;">
-              <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px;">Elige un país</label>
-              <div style="overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 8px;">
-                <div style="display: flex; gap: 8px; width: max-content;">
-                  @for (emoji of availableEmojis; track emoji) {
+            <div style="margin-bottom: 24px;">
+              <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 10px;">Elige un país</label>
+              <div style="overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 4px 0 12px 0; margin: 0 -4px;">
+                <div style="display: flex; gap: 10px; width: max-content; padding: 0 4px;">
+                  @for (flag of availableFlags; track flag.code) {
                     <button
-                      (click)="selectEmoji(emoji)"
-                      [ngStyle]="newTripEmoji === emoji
-                        ? {'min-width': '56px', 'width': '56px', 'height': '56px', 'font-size': '32px', 'border': '3px solid #FF6B6B', 'background': 'linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%)', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'transform': 'scale(1.05)', 'flex-shrink': '0'}
-                        : {'min-width': '56px', 'width': '56px', 'height': '56px', 'font-size': '32px', 'border': '2px solid #E5E7EB', 'background': 'white', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'flex-shrink': '0'}">
-                      {{emoji}}
+                      type="button"
+                      (click)="selectEmoji(flag.code)"
+                      [ngStyle]="newTripEmoji === flag.code
+                        ? {'min-width': '60px', 'width': '60px', 'height': '60px', 'border': '3px solid #FF6B6B', 'background': 'linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%)', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'transform': 'scale(1.05)', 'flex-shrink': '0', 'padding': '0', 'overflow': 'hidden', 'box-shadow': '0 4px 12px rgba(255,107,107,0.3)'}
+                        : {'min-width': '60px', 'width': '60px', 'height': '60px', 'border': '2px solid #E5E7EB', 'background': 'white', 'border-radius': '14px', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center', 'cursor': 'pointer', 'transition': 'all 0.2s', 'flex-shrink': '0', 'padding': '0', 'overflow': 'hidden', 'box-shadow': '0 2px 8px rgba(0,0,0,0.08)'}">
+                      <img 
+                        [src]="'https://flagcdn.com/w80/' + flag.code.toLowerCase() + '.png'"
+                        [alt]="flag.name"
+                        [title]="flag.name"
+                        style="width: 48px; height: 36px; object-fit: cover; border-radius: 6px;" />
                     </button>
                   }
                 </div>
               </div>
             </div>
             
-            <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <div style="display: flex; gap: 12px;">
               <button 
+                type="button"
                 (click)="closeTripModal()"
-                style="flex: 1; padding: 12px; border: 2px solid #E5E7EB; background: white; color: #6B7280; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s;">
+                style="flex: 1; padding: 14px; border: 2px solid #E5E7EB; background: white; color: #6B7280; border-radius: 14px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s;">
                 Cancelar
               </button>
               <button 
+                type="button"
                 (click)="confirmAddTrip()"
                 [disabled]="!newTripName.trim()"
                 [style.opacity]="newTripName.trim() ? '1' : '0.5'"
                 [style.cursor]="newTripName.trim() ? 'pointer' : 'not-allowed'"
-                style="flex: 1; padding: 12px; border: none; background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%); color: white; border-radius: 12px; font-weight: 600; font-size: 15px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(255,107,107,0.3);">
-                Crear {{newTripEmoji}}
+                style="flex: 1; padding: 14px; border: none; background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%); color: white; border-radius: 14px; font-weight: 600; font-size: 15px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(255,107,107,0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>Crear</span>
+                <img 
+                  [src]="'https://flagcdn.com/w40/' + newTripEmoji.toLowerCase() + '.png'"
+                  [alt]="'Bandera'"
+                  style="width: 24px; height: 18px; object-fit: cover; border-radius: 3px;" />
               </button>
             </div>
           </div>
@@ -439,7 +453,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   // Modal para crear viaje
   showTripModal = signal(false);
   newTripName = '';
-  newTripEmoji = '🇪🇸';
+  newTripEmoji = 'ES';
   
   // Modal para confirmar eliminación
   showDeleteModal = signal(false);
@@ -453,7 +467,54 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     return (this.tripService.trips() as any[]).length > 0;
   }
   
-  readonly availableEmojis = ['🇪🇸', '🇫🇷', '🇮🇹', '🇩🇪', '🇬🇧', '🇵🇹', '🇬🇷', '🇳🇱', '🇨🇭', '🇦🇹', '🇧🇪', '🇸🇪', '🇳🇴', '🇩🇰', '🇫🇮', '🇮🇪', '🇵🇱', '🇨🇿', '🇭🇷', '🇭🇺', '🇷🇴', '🇧🇬', '🇷🇸', '🇸🇮', '🇸🇰', '🇪🇪', '🇱🇻', '🇱🇹', '🇮🇸', '🇲🇹', '🇨🇾', '🇱🇺', '🇲🇨', '🇦🇩', '🇸🇲', '🇻🇦', '🇯🇵', '🇰🇷', '🇨🇳', '🇹🇭', '🇻🇳', '🇮🇩', '🇵🇭', '🇲🇾', '🇸🇬', '🇮🇳', '🇦🇪', '🇸🇦', '🇮🇱', '🇹🇷', '🇪🇬', '🇲🇦', '🇹🇳', '🇿🇦', '🇰🇪', '🇺🇸', '🇨🇦', '🇲🇽', '🇧🇷', '🇦🇷', '🇨🇱', '🇨🇴', '🇵🇪', '🇦🇺', '🇳🇿'];
+  readonly availableFlags = [
+    { code: 'ES', name: 'España' },
+    { code: 'FR', name: 'Francia' },
+    { code: 'IT', name: 'Italia' },
+    { code: 'DE', name: 'Alemania' },
+    { code: 'GB', name: 'Reino Unido' },
+    { code: 'PT', name: 'Portugal' },
+    { code: 'GR', name: 'Grecia' },
+    { code: 'NL', name: 'Países Bajos' },
+    { code: 'CH', name: 'Suiza' },
+    { code: 'AT', name: 'Austria' },
+    { code: 'BE', name: 'Bélgica' },
+    { code: 'SE', name: 'Suecia' },
+    { code: 'NO', name: 'Noruega' },
+    { code: 'DK', name: 'Dinamarca' },
+    { code: 'FI', name: 'Finlandia' },
+    { code: 'IE', name: 'Irlanda' },
+    { code: 'PL', name: 'Polonia' },
+    { code: 'CZ', name: 'Chequia' },
+    { code: 'HR', name: 'Croacia' },
+    { code: 'HU', name: 'Hungría' },
+    { code: 'RO', name: 'Rumanía' },
+    { code: 'IS', name: 'Islandia' },
+    { code: 'TR', name: 'Turquía' },
+    { code: 'JP', name: 'Japón' },
+    { code: 'KR', name: 'Corea del Sur' },
+    { code: 'CN', name: 'China' },
+    { code: 'TH', name: 'Tailandia' },
+    { code: 'VN', name: 'Vietnam' },
+    { code: 'ID', name: 'Indonesia' },
+    { code: 'SG', name: 'Singapur' },
+    { code: 'IN', name: 'India' },
+    { code: 'AE', name: 'Emiratos Árabes' },
+    { code: 'IL', name: 'Israel' },
+    { code: 'EG', name: 'Egipto' },
+    { code: 'MA', name: 'Marruecos' },
+    { code: 'ZA', name: 'Sudáfrica' },
+    { code: 'US', name: 'Estados Unidos' },
+    { code: 'CA', name: 'Canadá' },
+    { code: 'MX', name: 'México' },
+    { code: 'BR', name: 'Brasil' },
+    { code: 'AR', name: 'Argentina' },
+    { code: 'CL', name: 'Chile' },
+    { code: 'CO', name: 'Colombia' },
+    { code: 'PE', name: 'Perú' },
+    { code: 'AU', name: 'Australia' },
+    { code: 'NZ', name: 'Nueva Zelanda' }
+  ];
   readonly availableGradients = [
     'from-pink-200 to-purple-200',
     'from-green-200 to-teal-200',
@@ -587,18 +648,21 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   addMarkerToMap(pin: MapPin) {
     if (!pin.id) return;
 
-    // Buscar el viaje correspondiente para obtener el emoji
+    // Buscar el viaje correspondiente para obtener la bandera
     const allTrips = this.tripService.trips() as Trip[];
     const trip = allTrips.find((t: Trip) => t.id === pin.tripId);
     
     if (!trip) return; // No renderizar si el viaje no existe
 
-    // Crear icono personalizado con el emoji del viaje
+    // Crear icono personalizado con la imagen de la bandera del viaje
+    const flagUrl = `https://flagcdn.com/w80/${trip.emoji.toLowerCase()}.png`;
     const customIcon = L.divIcon({
-      html: `<div style="font-size: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); transform: translateY(-8px);">${trip.emoji}</div>`,
-      className: 'custom-pin',
-      iconSize: [32, 32],
-      iconAnchor: [16, 32]
+      html: `<div style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.3); background: white; display: flex; align-items: center; justify-content: center;">
+               <img src="${flagUrl}" alt="${trip.name}" style="width: 100%; height: 100%; object-fit: cover;" />
+             </div>`,
+      className: 'custom-pin-flag',
+      iconSize: [36, 36],
+      iconAnchor: [18, 36]
     });
 
     const marker = L.marker([pin.lat, pin.lng], { icon: customIcon })
@@ -607,7 +671,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     // Crear popup con botón de eliminar
     const popupContent = `
       <div style="text-align: center; min-width: 160px;">
-        <div style="font-size: 28px; margin-bottom: 8px;">${trip.emoji}</div>
+        <img src="${flagUrl}" alt="${trip.name}" style="width: 48px; height: 36px; object-fit: cover; border-radius: 6px; margin: 0 auto 8px; display: block;" />
         <div style="font-weight: 600; font-size: 15px; margin-bottom: 4px; color: #1F2937;">
           ${trip.name}
         </div>
@@ -704,7 +768,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   openTripModal() {
     this.showTripModal.set(true);
     this.newTripName = '';
-    this.newTripEmoji = '🇪🇸';
+    this.newTripEmoji = 'ES';
     
     // Focus el input después de que el modal se renderice
     setTimeout(() => {
@@ -717,11 +781,11 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   closeTripModal() {
     this.showTripModal.set(false);
     this.newTripName = '';
-    this.newTripEmoji = '🇪🇸';
+    this.newTripEmoji = 'ES';
   }
   
-  selectEmoji(emoji: string) {
-    this.newTripEmoji = emoji;
+  selectEmoji(flagCode: string) {
+    this.newTripEmoji = flagCode;
   }
   
   async confirmAddTrip() {

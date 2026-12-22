@@ -1,4 +1,4 @@
-import { Component, signal, AfterViewInit, OnDestroy, ElementRef, ViewChild, inject, effect } from '@angular/core';
+import { Component, signal, AfterViewInit, OnDestroy, ElementRef, ViewChild, inject, effect, ViewContainerRef, ComponentRef } from '@angular/core';
 import { NgStyle, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { 
@@ -14,6 +14,7 @@ import { add, ellipsisVertical, close, image, trashOutline, imageOutline } from 
 import * as L from 'leaflet';
 import { TripService, Trip } from '../../core/services/trip.service';
 import { MapPinService, MapPin } from '../../core/services/map-pin.service';
+import { StoryViewerComponent } from './components/story-viewer.component';
 
 @Component({
   selector: 'app-recuerdos',
@@ -323,6 +324,9 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
         </div>
       }
     </ion-content>
+    
+    <!-- Story Viewer Container -->
+    <ng-container #storyViewerContainer></ng-container>
   `,
   styles: [`
     :host {
@@ -422,6 +426,7 @@ import { MapPinService, MapPin } from '../../core/services/map-pin.service';
 export class RecuerdosPage implements AfterViewInit, OnDestroy {
   @ViewChild('mapContainer', { static: false }) mapContainer!: ElementRef;
   @ViewChild('tripNameInput', { static: false }) tripNameInput!: ElementRef;
+  @ViewChild('storyViewerContainer', { read: ViewContainerRef, static: false }) storyViewerContainer!: ViewContainerRef;
 
   readonly tripService = inject(TripService);
   readonly mapPinService = inject(MapPinService);
@@ -695,11 +700,23 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   openTrip(tripId: string) {
     const allTrips = this.tripService.trips() as Trip[];
     const trip = allTrips.find((t: Trip) => t.id === tripId);
-    if (trip && trip.photoUrls && trip.photoUrls.length > 0) {
-      alert('Ver ' + trip.photoUrls.length + ' fotos de ' + trip.name);
-    } else if (trip) {
-      alert(trip.name + ': Aún no hay fotos. Haz click en el botón + Fotos para añadir.');
+    
+    if (!trip) return;
+    
+    if (!trip.photoUrls || trip.photoUrls.length === 0) {
+      alert(trip.name + ': Aún no hay fotos. Haz click en el botón "+ Fotos" para añadir.');
+      return;
     }
+    
+    // Crear el componente de visor de historias dinámicamente
+    this.storyViewerContainer.clear();
+    const componentRef = this.storyViewerContainer.createComponent(StoryViewerComponent);
+    
+    // Pasar datos al componente
+    componentRef.instance.trip = trip;
+    componentRef.instance.onClose = () => {
+      componentRef.destroy();
+    };
   }
 
   openTripModal() {

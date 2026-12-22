@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonIcon, IonButton, IonSpinner } from '@ionic/angular';
+import { IonIcon, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { close, ellipsisVertical, chevronBack, chevronForward } from 'ionicons/icons';
 import { Trip } from '../../../core/services/trip.service';
@@ -9,7 +9,7 @@ import { interval, Subscription } from 'rxjs';
 @Component({
   selector: 'app-story-viewer',
   standalone: true,
-  imports: [CommonModule, IonIcon, IonButton, IonSpinner],
+  imports: [CommonModule, IonIcon, IonSpinner],
   template: `
     <div class="story-viewer" (click)="handleTap($event)">
       <!-- Close Button -->
@@ -17,6 +17,13 @@ import { interval, Subscription } from 'rxjs';
         class="close-button" 
         (click)="close(); $event.stopPropagation()">
         <ion-icon name="close"></ion-icon>
+      </button>
+
+      <!-- Add Photos Button -->
+      <button 
+        class="add-photos-button" 
+        (click)="addPhotos(); $event.stopPropagation()">
+        <ion-icon name="add"></ion-icon>
       </button>
 
       <!-- Progress Indicators -->
@@ -106,10 +113,38 @@ import { interval, Subscription } from 'rxjs';
       font-size: 28px;
     }
 
-    .progress-indicators {
+    .add-photos-button {
       position: absolute;
       top: 16px;
       left: 16px;
+      z-index: 10001;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 107, 107, 0.9);
+      backdrop-filter: blur(10px);
+      border: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(255,107,107,0.4);
+    }
+
+    .add-photos-button:active {
+      transform: scale(0.95);
+    }
+
+    .add-photos-button ion-icon {
+      font-size: 28px;
+    }
+
+    .progress-indicators {
+      position: absolute;
+      top: 16px;
+      left: 70px;
       right: 70px;
       display: flex;
       gap: 4px;
@@ -237,6 +272,8 @@ import { interval, Subscription } from 'rxjs';
 export class StoryViewerComponent implements OnInit, OnDestroy {
   @Input() trip!: Trip;
   @Input() onClose!: () => void;
+  @Input() onPhotosAdded!: () => void;
+  @Input() tripService!: any;
 
   currentIndex = signal(0);
   progress = signal(0);
@@ -334,5 +371,33 @@ export class StoryViewerComponent implements OnInit, OnDestroy {
     if (this.onClose) {
       this.onClose();
     }
+  }
+
+  async addPhotos(): Promise<void> {
+    this.stopAutoAdvance();
+    
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.multiple = true;
+    input.onchange = async (e: Event) => {
+      const files = (e.target as HTMLInputElement).files;
+      if (files && files.length > 0 && this.trip.id) {
+        const fileArray = Array.from(files);
+        await this.tripService.uploadMultiplePhotos(this.trip.id, fileArray);
+        
+        // Notificar que se añadieron fotos
+        if (this.onPhotosAdded) {
+          this.onPhotosAdded();
+        }
+        
+        // Cerrar y volver a abrir para refrescar
+        this.close();
+      } else {
+        // Si canceló, reanudar
+        this.startAutoAdvance();
+      }
+    };
+    input.click();
   }
 }

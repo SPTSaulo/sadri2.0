@@ -97,39 +97,22 @@ import { StoryViewerComponent } from './components/story-viewer.component';
                   }
                 </div>
                 
-                <!-- Botones de acción -->
-                <div class="flex gap-2">
-                  <button
-                    (click)="addPhotos($event, trip.id!)"
-                    class="flex-1 text-sm font-semibold py-2.5 px-4 rounded-xl transition-all"
-                    [ngStyle]="{
-                      'background': 'linear-gradient(135deg, #FFB5B5 0%, #FFA0A0 100%)',
-                      'color': 'white',
-                      'border': 'none',
-                      'box-shadow': '0 2px 8px rgba(255,181,181,0.4)',
-                      'display': 'flex',
-                      'align-items': 'center',
-                      'justify-content': 'center',
-                      'gap': '6px'
-                    }">
-                    <ion-icon name="add" style="font-size: 18px;"></ion-icon>
-                    <span>Fotos</span>
-                  </button>
-                  
-                  <button
-                    (click)="confirmDeleteTrip($event, trip.id!, trip.name)"
-                    class="text-sm font-semibold py-2.5 px-3.5 rounded-xl transition-all"
-                    [ngStyle]="{
-                      'background': '#FEF2F2',
-                      'color': '#DC2626',
-                      'border': 'none',
-                      'display': 'flex',
-                      'align-items': 'center',
-                      'justify-content': 'center'
-                    }">
-                    <ion-icon name="trash-outline" style="font-size: 20px;"></ion-icon>
-                  </button>
-                </div>
+                <!-- Botón de eliminar -->
+                <button
+                  (click)="confirmDeleteTrip($event, trip.id!, trip.name)"
+                  class="w-full text-sm font-semibold py-2.5 px-3.5 rounded-xl transition-all"
+                  [ngStyle]="{
+                    'background': '#FEF2F2',
+                    'color': '#DC2626',
+                    'border': 'none',
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'justify-content': 'center',
+                    'gap': '6px'
+                  }">
+                  <ion-icon name="trash-outline" style="font-size: 18px;"></ion-icon>
+                  <span>Eliminar viaje</span>
+                </button>
               </ion-card-content>
             </ion-card>
           } @empty {
@@ -213,9 +196,34 @@ import { StoryViewerComponent } from './components/story-viewer.component';
       <!-- Modal para crear viaje -->
       @if (showTripModal()) {
         <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.2s ease-in-out;" (click)="closeTripModal()">
-          <div style="background: white; border-radius: 24px; padding: 28px; max-width: 400px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out;" (click)="$event.stopPropagation()">
+          <div style="background: white; border-radius: 24px; padding: 28px; max-width: 400px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out;" (click)="$event.stopPropagation()">
             <h2 style="font-size: 20px; font-weight: 700; color: #1F2937; margin-bottom: 8px;">Nuevo viaje</h2>
             <p style="font-size: 14px; color: #6B7280; margin-bottom: 24px;">¿Dónde habéis estado?</p>
+            
+            <!-- Foto de portada -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px;">Foto de portada *</label>
+              @if (newTripCoverPreview) {
+                <div style="position: relative; width: 100%; height: 200px; border-radius: 16px; overflow: hidden; margin-bottom: 12px;">
+                  <img [src]="newTripCoverPreview" style="width: 100%; height: 100%; object-fit: cover;" />
+                  <button
+                    type="button"
+                    (click)="newTripCoverImage = null; newTripCoverPreview = null"
+                    style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.6); border: none; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                    <ion-icon name="close" style="font-size: 20px;"></ion-icon>
+                  </button>
+                </div>
+              }
+              <button
+                type="button"
+                (click)="selectCoverImage()"
+                style="width: 100%; padding: 48px 16px; border: 2px dashed #E5E7EB; background: #F9FAFB; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s;">
+                <ion-icon name="image-outline" style="font-size: 48px; color: #9CA3AF;"></ion-icon>
+                <span style="font-size: 14px; color: #6B7280; font-weight: 500;">
+                  {{ newTripCoverPreview ? 'Cambiar foto' : 'Seleccionar foto' }}
+                </span>
+              </button>
+            </div>
             
             <!-- Nombre del viaje -->
             <div style="margin-bottom: 20px;">
@@ -250,9 +258,9 @@ import { StoryViewerComponent } from './components/story-viewer.component';
               <button 
                 type="button"
                 (click)="confirmAddTrip()"
-                [disabled]="!newTripName.trim()"
-                [style.opacity]="newTripName.trim() ? '1' : '0.5'"
-                [style.cursor]="newTripName.trim() ? 'pointer' : 'not-allowed'"
+                [disabled]="!newTripName.trim() || !newTripCoverImage"
+                [style.opacity]="(newTripName.trim() && newTripCoverImage) ? '1' : '0.5'"
+                [style.cursor]="(newTripName.trim() && newTripCoverImage) ? 'pointer' : 'not-allowed'"
                 style="flex: 1; padding: 14px; border: none; background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%); color: white; border-radius: 14px; font-weight: 600; font-size: 15px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(255,107,107,0.3);">
                 Crear
               </button>
@@ -443,6 +451,8 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
   showTripModal = signal(false);
   newTripName = '';
   newTripDescription = '';
+  newTripCoverImage: File | null = null;
+  newTripCoverPreview: string | null = null;
   
   // Modal para confirmar eliminación
   showDeleteModal = signal(false);
@@ -678,25 +688,6 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     await this.mapPinService.deletePin(pinId);
   }
 
-  addPhotos(event: Event, tripId: string) {
-    event.stopPropagation();
-    
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.multiple = true;
-    input.onchange = (e: Event) => this.onPhotosSelected(e, tripId);
-    input.click();
-  }
-
-  async onPhotosSelected(event: Event, tripId: string) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const files = Array.from(input.files);
-      await this.tripService.uploadMultiplePhotos(tripId, files);
-    }
-  }
-
   openTrip(tripId: string) {
     const allTrips = this.tripService.trips() as Trip[];
     const trip = allTrips.find((t: Trip) => t.id === tripId);
@@ -704,8 +695,7 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     if (!trip) return;
     
     if (!trip.photoUrls || trip.photoUrls.length === 0) {
-      alert(trip.name + ': Aún no hay fotos. Haz click en el botón "+ Fotos" para añadir.');
-      return;
+      alert(trip.name + ': Aún no hay fotos. Añade la primera desde el visor.');
     }
     
     // Crear el componente de visor de historias dinámicamente
@@ -714,8 +704,13 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     
     // Pasar datos al componente
     componentRef.instance.trip = trip;
+    componentRef.instance.tripService = this.tripService;
     componentRef.instance.onClose = () => {
       componentRef.destroy();
+    };
+    componentRef.instance.onPhotosAdded = () => {
+      // Opcional: puedes mostrar un mensaje o hacer algo
+      console.log('Fotos añadidas');
     };
   }
 
@@ -723,6 +718,8 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     this.showTripModal.set(true);
     this.newTripName = '';
     this.newTripDescription = '';
+    this.newTripCoverImage = null;
+    this.newTripCoverPreview = null;
     
     // Focus el input después de que el modal se renderice
     setTimeout(() => {
@@ -736,15 +733,40 @@ export class RecuerdosPage implements AfterViewInit, OnDestroy {
     this.showTripModal.set(false);
     this.newTripName = '';
     this.newTripDescription = '';
+    this.newTripCoverImage = null;
+    this.newTripCoverPreview = null;
+  }
+  
+  async selectCoverImage() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (e: Event) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        this.newTripCoverImage = file;
+        // Create preview
+        const reader = new FileReader();
+        reader.onload = () => {
+          this.newTripCoverPreview = reader.result as string;
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+    input.click();
   }
   
   async confirmAddTrip() {
-    if (!this.newTripName.trim()) return;
+    if (!this.newTripName.trim() || !this.newTripCoverImage) return;
     
-    await this.tripService.addTrip({
+    // Crear el viaje primero
+    const tripId = await this.tripService.addTrip({
       name: this.newTripName.trim(),
       description: this.newTripDescription.trim() || undefined
     });
+    
+    // Subir la foto de portada
+    await this.tripService.uploadPhoto(tripId, this.newTripCoverImage, this.newTripCoverImage.name);
     
     this.closeTripModal();
   }
